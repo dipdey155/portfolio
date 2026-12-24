@@ -1,4 +1,3 @@
-
 (function(){
   // theme toggle (persisted)
   var root=document.documentElement;
@@ -7,14 +6,104 @@
   if(toggle){toggle.addEventListener('click',function(){
     setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});}
 
-  // live Dhaka clock
+  // Dhaka time helpers
+  function dhakaHour(){
+    try{return Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',hour:'numeric',hourCycle:'h23'}).format(new Date()));}
+    catch(e){return 12;}
+  }
+  function dhakaStatus(){
+    var h=dhakaHour();
+    return (h>=9&&h<18)?'Online':'Offline \u00b7 back at 9 AM';
+  }
   function tick(){
     try{
-      var t=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Dhaka',hour:'numeric',minute:'2-digit'});
+      var now=new Date();
+      var t=now.toLocaleTimeString('en-US',{timeZone:'Asia/Dhaka',hour:'numeric',minute:'2-digit'});
       document.querySelectorAll('[data-dhaka-time]').forEach(function(el){el.textContent='Dhaka \u2022 '+t;});
+      var d=now.toLocaleDateString('en-US',{timeZone:'Asia/Dhaka',weekday:'short',month:'short',day:'numeric'});
+      document.querySelectorAll('[data-dhaka-date]').forEach(function(el){el.textContent='Dhaka '+d;});
+      var s=dhakaStatus();
+      document.querySelectorAll('[data-dhaka-status]').forEach(function(el){el.textContent=s;});
+      document.querySelectorAll('[data-modal-status]').forEach(function(el){el.textContent=s;});
     }catch(e){}
   }
   tick(); setInterval(tick,30000);
+
+  // footer time pop-up (local time in Dhaka vs the visitor's time)
+  function fmtHour(h){
+    h=((h%24)+24)%24;
+    var hr=Math.floor(h), min=Math.round((h-hr)*60);
+    if(min===60){hr=(hr+1)%24;min=0;}
+    var ap=hr>=12?'PM':'AM', h12=hr%12; if(h12===0)h12=12;
+    return h12+(min?':'+(min<10?'0':'')+min:'')+' '+ap;
+  }
+  function fmtDiffH(h){
+    var m=Math.round(Math.abs(h)*60);
+    if(m<60)return m+'m';
+    var hh=Math.floor(m/60), mm=m%60;
+    return hh+'h'+(mm?' '+mm+'m':'');
+  }
+  function bandSegs(startH,endH){
+    var s=((startH%24)+24)%24, e=((endH%24)+24)%24, out=[];
+    if(e>s){out.push({l:s/24*100,w:(e-s)/24*100});}
+    else if(e<s){out.push({l:s/24*100,w:(24-s)/24*100});out.push({l:0,w:e/24*100});}
+    return out;
+  }
+  function renderTimePop(){
+    var chart=document.querySelector('[data-time-chart]');
+    var over=document.querySelector('[data-time-overlap]');
+    if(!chart&&!over)return;
+    var vo=-new Date().getTimezoneOffset(); // visitor minutes east of UTC
+    var diff=(360-vo)/60; // hours Dhaka is ahead of the visitor
+    var now=new Date();
+    var vHour=now.getHours()+now.getMinutes()/60;
+    if(chart){
+      var rows=[['Dip',9-diff,18-diff],['You',9,18]];
+      var html='';
+      rows.forEach(function(r){
+        html+='<div class="tc-row"><span class="tc-label">'+r[0]+'</span><div class="tc-track">';
+        bandSegs(r[1],r[2]).forEach(function(b){
+          html+='<span class="tc-band" style="left:'+b.l.toFixed(2)+'%;width:'+b.w.toFixed(2)+'%"></span>';
+        });
+        html+='<span class="tc-now" style="left:'+(vHour/24*100).toFixed(2)+'%"></span></div></div>';
+      });
+      html+='<div class="tc-axis"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span></div>';
+      chart.innerHTML=html;
+    }
+    if(over){
+      var va=(vo-360)/60; // hours the visitor is ahead of Dhaka
+      var rel=va===0?'Same time as Dhaka':(va>0?"You're "+fmtDiffH(va)+' ahead':"You're "+fmtDiffH(va)+' behind');
+      // overlap of 9 AM-6 PM working hours in both zones, in UTC minutes
+      var dS=180, dE=720, vS=540-vo, vE=1080-vo, best=null;
+      [-1440,0,1440].forEach(function(shift){
+        var s=Math.max(dS,vS+shift), e=Math.min(dE,vE+shift);
+        if(e>s&&(!best||e-s>best.e-best.s))best={s:s,e:e};
+      });
+      var ov='No overlap in working hours';
+      if(best){
+        ov='overlap '+fmtHour((best.s+vo)/60)+'\u2013'+fmtHour((best.e+vo)/60);
+      }
+      over.textContent=rel+' \u00b7 '+ov;
+    }
+  }
+  var timeBtn=document.querySelector('[data-time-toggle]');
+  var timePop=document.querySelector('[data-time-pop]');
+  if(timeBtn&&timePop){
+    timeBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var willOpen=timePop.hidden;
+      if(willOpen){renderTimePop();tick();}
+      timePop.hidden=!willOpen;
+      timeBtn.setAttribute('aria-expanded',willOpen?'true':'false');
+    });
+    document.addEventListener('click',function(e){
+      if(!timePop.hidden&&!timePop.contains(e.target)&&e.target!==timeBtn){
+        timePop.hidden=true;timeBtn.setAttribute('aria-expanded','false');}
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&!timePop.hidden){timePop.hidden=true;timeBtn.setAttribute('aria-expanded','false');}
+    });
+  }
 
   // reveal on scroll
   var items=document.querySelectorAll('.reveal');
@@ -57,15 +146,19 @@
     apply(start);
   }
 
-  // FAQ accordion (one open at a time)
+  // FAQ accordion (first answer open by default; one open at a time)
   document.querySelectorAll('.faq-item').forEach(function(item){
     var q=item.querySelector('.faq-q'), a=item.querySelector('.faq-a');
+    if(item.classList.contains('open')&&a){a.style.maxHeight=a.scrollHeight+'px';}
     q.addEventListener('click',function(){
       var was=item.classList.contains('open');
       document.querySelectorAll('.faq-item.open').forEach(function(o){
         o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0';});
       if(!was){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
     });
+  });
+  window.addEventListener('resize',function(){
+    document.querySelectorAll('.faq-item.open .faq-a').forEach(function(a){a.style.maxHeight=a.scrollHeight+'px';});
   });
 
   // contact modal
@@ -83,7 +176,7 @@
       e.preventDefault();
       var g=function(n){var f=form.querySelector('[name="'+n+'"]');return f?f.value.trim():'';};
       var subject=encodeURIComponent('New project enquiry \u2014 '+g('name'));
-      var body=encodeURIComponent('Name: '+g('name')+'\nEmail: '+g('email')+'\nNeed: '+g('need')+'\nBudget: '+g('budget')+'\n\n'+g('message'));
+      var body=encodeURIComponent('Name: '+g('name')+'\nEmail: '+g('email')+'\nCompany: '+g('company')+'\nProject type: '+g('type')+'\nBudget: '+g('budget')+'\n\n'+g('details'));
       window.location.href='mailto:dipdey155@gmail.com?subject='+subject+'&body='+body;
       closeModal();
     });
