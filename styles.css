@@ -213,3 +213,14 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
   .hero{margin-top:40px}
   .site-footer{margin-top:72px}
 }
+
+/* client logos */
+.logo-chip{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 7px;line-height:0;vertical-align:-6px;margin:0 2px}
+.logo-chip img{height:18px;width:auto;display:block}
+.logo-chip--dark{background:#111;border-color:#111}
+.row-logo{height:22px;width:auto;flex:none;align-self:center}
+.row-logo-chip{align-self:center;flex:none;margin:0}
+.row-logo-chip img{height:22px}
+.client-mark{margin:2px 0 16px}
+.client-mark .logo-chip{padding:7px 12px;border-radius:10px}
+.client-mark .logo-chip img{height:30px;width:auto}
