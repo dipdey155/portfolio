@@ -133,7 +133,7 @@
     // drag / swipe with snap (like Personia's carousel)
     var startX=null,startT=0,moved=0,dragging=false,captured=false;
     function curX(){var m=/translateX\((-?\d+(?:\.\d+)?)px\)/.exec(track.style.transform||'');return m?Number(m[1]):0;}
-    track.addEventListener('pointerdown',function(e){dragging=true;moved=0;captured=false;startX=e.clientX;startT=curX();track.style.transition='none';if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+    track.addEventListener('pointerdown',function(e){dragging=true;moved=0;captured=false;startX=e.clientX;startT=curX();track.style.transition='none';});
     track.addEventListener('pointermove',function(e){if(!dragging||startX===null)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));if(moved>4&&!captured){captured=true;try{track.setPointerCapture(e.pointerId);}catch(err){}}track.style.transform='translateX('+(startT+dx)+'px)';});
     function endDrag(){if(!dragging)return;dragging=false;captured=false;track.style.transition='';go(Math.round(-curX()/step()));}
     track.addEventListener('pointerup',endDrag);
