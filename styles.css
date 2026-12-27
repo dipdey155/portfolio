@@ -86,7 +86,7 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 .carousel-nav{display:flex;gap:8px}
 
 /* carousel */
-.carousel-viewport{overflow:hidden;margin-right:calc(0px - min(210px,max(0px,(100vw - 420px)/2)))}
+.carousel-viewport{overflow:hidden;margin-right:calc(0px - max(0px,(100vw - 420px)/2))}
 .carousel-track{display:flex;gap:20px;transition:transform .45s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .carousel-slide img{-webkit-user-drag:none}
 .carousel-slide{flex:0 0 min(430px,calc(100vw - 88px));min-width:0}
@@ -94,6 +94,8 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 /* project image tile (Aveno presentation: clean screenshot on a light-grey rounded canvas, no browser chrome) */
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:12px;
   box-shadow:0 10px 28px rgba(0,0,0,.07);transition:transform .25s ease}
+/* card tiles (home carousel, /work grid, More work): Personia's wide grey frame — ~38px padding, measured live 28 Dec 2026 (was 12px, ~3x too thin). Detail hero/gallery tiles keep the 12px frame. */
+.carousel-slide .tile,.grid3 .tile,.more-grid .tile{padding:38px}
 .tile img{width:100%;height:auto;border-radius:8px}
 /* project cards (home carousel, /work grid, More work): uniform 8/5 tiles like Personia — crops any off-aspect card image (e.g. YUNI-KU at 2.19) to the standard ratio instead of leaving a short tile */
 .carousel-slide .tile img,.grid3 .tile img,.more-grid .tile img{aspect-ratio:8/5;object-fit:cover}
