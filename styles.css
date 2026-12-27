@@ -142,6 +142,12 @@ html[data-theme="dark"] .exp-row .row-logo--pixoora,html[data-theme="dark"] .exp
 .svc .row-name{font-weight:400}
 .svc-rows:hover .svc{opacity:.45}
 .svc-rows:hover .svc:hover{opacity:1}
+/* experience + stack hover dim — same Personia list-row hover as Services: non-hovered rows fade */
+.exp-row .row-main,.exp-row .row-desc,.stack-row .stack-icon,.stack-row .row-main{transition:opacity .25s ease}
+.exp-rows:hover .exp-row .row-main,.exp-rows:hover .exp-row .row-desc{opacity:.45}
+.exp-rows:hover .exp-row:hover .row-main,.exp-rows:hover .exp-row:hover .row-desc{opacity:1}
+.stack-rows:hover .stack-row .stack-icon,.stack-rows:hover .stack-row .row-main{opacity:.45}
+.stack-rows:hover .stack-row:hover .stack-icon,.stack-rows:hover .stack-row:hover .row-main{opacity:1}
 .stack-row{align-items:center;padding-top:12px;padding-bottom:12px}
 .stack-icon{flex:none;display:inline-flex;align-self:center;color:var(--muted)}
 .stack-icon svg{width:20px;height:20px}
