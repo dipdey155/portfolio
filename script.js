@@ -131,13 +131,13 @@
     if(prev)prev.addEventListener('click',function(){go(idx-1);});
     if(next)next.addEventListener('click',function(){go(idx+1);});
     // drag / swipe with snap (like Personia's carousel)
-    var startX=null,startT=0,moved=0,dragging=false;
+    var startX=null,startT=0,moved=0,dragging=false,captured=false;
     function curX(){var m=/translateX\((-?\d+(?:\.\d+)?)px\)/.exec(track.style.transform||'');return m?Number(m[1]):0;}
-    track.addEventListener('pointerdown',function(e){dragging=true;moved=0;startX=e.clientX;startT=curX();track.style.transition='none';try{track.setPointerCapture(e.pointerId);}catch(err){}if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
-    track.addEventListener('pointermove',function(e){if(!dragging||startX===null)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));track.style.transform='translateX('+(startT+dx)+'px)';});
-    function endDrag(){if(!dragging)return;dragging=false;track.style.transition='';go(Math.round(-curX()/step()));}
+    track.addEventListener('pointerdown',function(e){dragging=true;moved=0;captured=false;startX=e.clientX;startT=curX();track.style.transition='none';if(e.target&&e.target.tagName==='IMG')e.preventDefault();});
+    track.addEventListener('pointermove',function(e){if(!dragging||startX===null)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));if(moved>4&&!captured){captured=true;try{track.setPointerCapture(e.pointerId);}catch(err){}}track.style.transform='translateX('+(startT+dx)+'px)';});
+    function endDrag(){if(!dragging)return;dragging=false;captured=false;track.style.transition='';go(Math.round(-curX()/step()));}
     track.addEventListener('pointerup',endDrag);
-    track.addEventListener('pointercancel',function(){dragging=false;track.style.transition='';go(idx);});
+    track.addEventListener('pointercancel',function(){dragging=false;captured=false;track.style.transition='';go(idx);});
     track.addEventListener('click',function(e){if(moved>8){e.preventDefault();e.stopPropagation();}},true);
     window.addEventListener('resize',function(){go(idx);});
     go(0);
