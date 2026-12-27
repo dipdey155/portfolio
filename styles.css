@@ -36,6 +36,13 @@ h2{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
 .theme-toggle{width:64px;height:32px;border-radius:999px;border:1px solid var(--line);
   background:var(--panel);cursor:pointer;display:flex;align-items:center;
   justify-content:space-between;padding:3px;transition:background .3s ease}
+.topbar-right{display:flex;align-items:center;gap:18px}
+.sound-toggle{background:none;border:0;padding:4px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center}
+.sound-toggle:hover{color:var(--text)}
+.sound-toggle svg{width:20px;height:20px}
+.sound-toggle .snd-off{display:none}
+.sound-toggle.muted .snd-on{display:none}
+.sound-toggle.muted .snd-off{display:inline-flex}
 .ticon{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;
   justify-content:center;color:var(--muted);flex:none}
 .ticon svg{width:14px;height:14px}
@@ -46,11 +53,10 @@ html[data-theme="dark"] .ticon-moon{background:var(--bg);border:1px solid var(--
 .hero{margin-top:40px}
 .hero-home h1{font-size:20px;font-weight:500}
 .hero h1{margin-top:24px}
-.cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
-.social-row{display:flex;align-items:center;gap:18px;margin-top:20px}
-.social-row a{color:var(--muted);display:inline-flex;align-items:center;text-decoration:none}
-.social-row a:hover{color:var(--text)}
-.social-row svg{width:20px;height:20px}
+.cta-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.cta-row a{color:var(--muted);display:inline-flex;align-items:center;text-decoration:none}
+.cta-row a:hover{color:var(--text)}
+.cta-row svg{width:18px;height:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--btn);color:var(--btn-text);border:1px solid transparent;border-radius:999px;
   padding:6px 16px;font:inherit;font-size:14px;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;
@@ -81,7 +87,7 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 
 /* carousel */
 .carousel-viewport{overflow:hidden;margin-right:calc(0px - min(210px,max(0px,(100vw - 420px)/2)))}
-.carousel-track{display:flex;gap:20px;transition:transform .45s ease}
+.carousel-track{display:flex;gap:20px;transition:transform .45s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .carousel-slide{flex:0 0 min(430px,calc(100vw - 88px));min-width:0}
 
 /* project image tile (Aveno presentation: clean screenshot on a light-grey rounded canvas, no browser chrome) */
