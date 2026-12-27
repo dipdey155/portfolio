@@ -86,7 +86,7 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 .carousel-nav{display:flex;gap:8px}
 
 /* carousel */
-.carousel-viewport{overflow:hidden;margin-right:calc(0px - max(0px,(100vw - 420px)/2))}
+.carousel-viewport{overflow:hidden;margin-right:calc(0px - min(430px,max(0px,(100vw - 420px)/2)))}
 .carousel-track{display:flex;gap:20px;transition:transform .45s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .carousel-slide img{-webkit-user-drag:none}
 .carousel-slide{flex:0 0 min(430px,calc(100vw - 88px));min-width:0}
