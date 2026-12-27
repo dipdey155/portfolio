@@ -139,6 +139,7 @@
     track.addEventListener('pointerup',endDrag);
     track.addEventListener('pointercancel',function(){dragging=false;captured=false;track.style.transition='';go(idx);});
     track.addEventListener('click',function(e){if(moved>8){e.preventDefault();e.stopPropagation();}},true);
+    track.addEventListener('dragstart',function(e){e.preventDefault();});
     window.addEventListener('resize',function(){go(idx);});
     go(0);
   }
