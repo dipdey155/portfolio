@@ -98,8 +98,8 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 .carousel-slide .tile,.grid3 .tile,.more-grid .tile{padding:38px}
 .tile img{width:100%;height:auto;border-radius:8px}
 /* project cards (home carousel, /work grid, More work): uniform 8/5 tiles like Personia — crops any off-aspect card image (e.g. YUNI-KU at 2.19) to the standard ratio instead of leaving a short tile */
-.carousel-slide .tile img,.grid3 .tile img,.more-grid .tile img{aspect-ratio:8/5;object-fit:cover}
-.tile.allwork-tile{aspect-ratio:430/278;display:flex;align-items:center;justify-content:center;text-align:center}
+.carousel-slide .tile img,.grid3 .tile img,.more-grid .tile img{aspect-ratio:3/2;object-fit:cover}
+.tile.allwork-tile{aspect-ratio:430/313;display:flex;align-items:center;justify-content:center;text-align:center}
 .allwork-text b{font-size:16px;font-weight:600;display:block}
 .allwork-text span{font-size:14px;color:var(--muted);display:block;margin-top:2px}
 
@@ -171,7 +171,7 @@ html[data-theme="dark"] .row-logo--creativeit{background:#fff;border-radius:6px;
   background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;
   justify-content:center;font-size:18px;line-height:1;text-decoration:none;color:var(--text);z-index:20}
 .page-hero{text-align:center;margin-top:72px}
-.page-hero h1{font-size:26px;font-weight:600}
+.page-hero h1{font-size:20px;font-weight:600}
 .page-hero .lede{margin-left:auto;margin-right:auto;max-width:560px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:28px 0 32px}
 .filter{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;
