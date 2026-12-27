@@ -6,12 +6,41 @@
   if(toggle){toggle.addEventListener('click',function(){
     setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});}
 
-  // sound toggle (state only, mirrors Personia's control)
+  // sound toggle (Personia: on by default, persisted; soft click on interactions)
+  var soundOn=true;
+  try{soundOn=localStorage.getItem('dip-sound')!=='off';}catch(e){}
   var sound=document.querySelector('[data-sound-toggle]');
+  function applySound(){
+    if(sound){sound.classList.toggle('muted',!soundOn);
+      sound.setAttribute('aria-label',soundOn?'Turn sound off':'Turn sound on');}
+    try{localStorage.setItem('dip-sound',soundOn?'on':'off');}catch(e){}
+  }
+  var actx=null;
+  function blip(){
+    if(!soundOn)return;
+    try{
+      if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==='suspended')actx.resume();
+      var t=actx.currentTime;
+      var o=actx.createOscillator(), g=actx.createGain();
+      o.type='sine'; o.frequency.setValueAtTime(880,t);
+      o.frequency.exponentialRampToValueAtTime(520,t+0.05);
+      g.gain.setValueAtTime(0.06,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t); o.stop(t+0.08);
+    }catch(e){}
+  }
   if(sound){sound.addEventListener('click',function(){
-    var muted=sound.classList.toggle('muted');
-    sound.setAttribute('aria-label',muted?'Turn sound off':'Turn sound on');
+    soundOn=!soundOn; applySound();
+    if(soundOn)blip();
   });}
+  document.addEventListener('click',function(e){
+    if(!soundOn||!e.target||!e.target.closest)return;
+    if(e.target.closest('[data-sound-toggle]'))return;
+    if(e.target.closest('button,a,[role="button"]'))blip();
+  });
+  applySound();
 
   // Dhaka time helpers
   function dhakaHour(){
@@ -31,7 +60,6 @@
       document.querySelectorAll('[data-dhaka-date]').forEach(function(el){el.textContent='Dhaka '+d;});
       var s=dhakaStatus();
       document.querySelectorAll('[data-dhaka-status]').forEach(function(el){el.textContent=s;});
-      document.querySelectorAll('[data-modal-status]').forEach(function(el){el.textContent=s;});
     }catch(e){}
   }
   tick(); setInterval(tick,30000);
@@ -193,7 +221,7 @@
       e.preventDefault();
       var g=function(n){var f=form.querySelector('[name="'+n+'"]');return f?f.value.trim():'';};
       var subject=encodeURIComponent('New project enquiry \u2014 '+g('name'));
-      var body=encodeURIComponent('Name: '+g('name')+'\nEmail: '+g('email')+'\nCompany: '+g('company')+'\nProject type: '+g('type')+'\nBudget: '+g('budget')+'\n\n'+g('details'));
+      var body=encodeURIComponent('Name: '+g('name')+'\nEmail: '+g('email')+'\nProject type: '+g('type')+'\nBudget: '+g('budget')+'\n\n'+g('details'));
       window.location.href='mailto:dipdey155@gmail.com?subject='+subject+'&body='+body;
       closeModal();
     });

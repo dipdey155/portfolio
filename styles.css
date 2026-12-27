@@ -73,6 +73,10 @@ html[data-theme="dark"] .ticon-moon{background:var(--bg);border:1px solid var(--
 .bio a:hover{border-bottom-color:var(--text)}
 .bio-logo{height:20px;width:auto;display:inline-block;vertical-align:-4px}
 html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;padding:2px;height:16px}
+.bio-logo-wrap{position:relative;display:inline-block;vertical-align:-4px}
+.bio-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px);background:#111;color:#fff;font-size:12px;font-weight:500;line-height:1;padding:7px 11px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;z-index:5}
+.bio-logo-wrap:hover .bio-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+html[data-theme="dark"] .bio-tip{background:#FAFAF9;color:#111}
 
 /* section heads — small grey labels, Personia style */
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
@@ -164,7 +168,10 @@ html[data-theme="dark"] .row-logo--creativeit{background:#fff;border-radius:6px;
 
 /* faq */
 .faq-item{border-bottom:1px solid var(--line)}
-.faq-list{border-top:1px solid var(--line)}
+.faq-list{border-top:0}
+.faq-item:last-child{border-bottom:0}
+.faq-head{margin-bottom:12px}
+.faq-sec{margin-bottom:20px}
 .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;padding:18px 0;font:inherit;font-size:15px;font-weight:400;
   text-align:left;cursor:pointer;color:var(--text)}
 .faq-chev{flex:0 0 auto;width:16px;height:16px;color:var(--muted);transform:rotate(-90deg);transition:transform .3s ease}
@@ -172,8 +179,8 @@ html[data-theme="dark"] .row-logo--creativeit{background:#fff;border-radius:6px;
 .faq-item.open .faq-chev{transform:rotate(0deg)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
 .faq-a p{padding:0 24px 18px 0;font-size:14px;color:var(--muted)}
-.faq-more{margin-top:20px;font-size:15px;color:var(--muted)}
-.faq-more button{background:none;border:0;padding:0;font:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
+.faq-more{margin-top:20px;font-size:14px;color:var(--muted)}
+.faq-more button{background:none;border:0;padding:0;font:inherit;font-size:14px;font-weight:500;text-decoration:underline;color:var(--text);cursor:pointer}
 
 /* footer */
 .site-footer{border-top:1px solid var(--line);margin-top:96px;padding:20px 0 44px}
@@ -244,27 +251,30 @@ html[data-theme="dark"] .row-logo--creativeit{background:#fff;border-radius:6px;
 .skill-group p{font-size:15px;color:var(--bio)}
 
 /* modal */
-.modal-overlay{position:fixed;inset:0;background:var(--shadow);display:flex;align-items:center;
+.modal-overlay{position:fixed;inset:0;background:rgba(250,250,248,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;
   justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50}
+html[data-theme="dark"] .modal-overlay{background:rgba(23,23,23,.6)}
 .modal-overlay.open{opacity:1;pointer-events:auto}
-.modal{background:var(--bg);border-radius:20px;max-width:460px;width:100%;padding:28px;
+.modal{background:var(--bg);border-radius:20px;max-width:400px;width:100%;padding:24px;
   transform:scale(.96) translateY(8px);transition:transform .25s ease;max-height:90vh;overflow:auto}
 .modal-overlay.open .modal{transform:none}
 .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .modal-head h2{font-size:18px;font-weight:600;margin:0}
-.modal-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
-  background:var(--panel);color:var(--text);cursor:pointer;font-size:16px;line-height:1;flex:none}
-.modal-sub{font-size:15px;color:var(--muted);margin-top:6px}
-.modal-status{font-size:13px;color:var(--muted);margin-top:2px}
-.modal label{display:block;font-size:14px;font-weight:500;margin:16px 0 6px}
+.modal-close{width:28px;height:28px;border-radius:50%;border:0;
+  background:var(--panel);color:var(--text);cursor:pointer;font-size:14px;line-height:1;flex:none}
+.modal label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .modal input,.modal select,.modal textarea{width:100%;background:var(--input);
-  border:1px solid transparent;border-radius:12px;padding:12px 14px;font:inherit;
+  border:1px solid transparent;border-radius:10px;padding:10px 12px;font:inherit;
   font-size:15px;color:var(--text)}
+.modal select:invalid{color:var(--muted2)}
+.modal select option{color:var(--text)}
 .modal input:focus,.modal select:focus,.modal textarea:focus{outline:none;border-color:var(--muted)}
-.modal textarea{min-height:96px;resize:vertical}
-.modal .btn{width:100%;margin-top:20px}
-.modal-foot{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
-.modal-foot a{color:var(--text)}
+.modal textarea{min-height:110px;resize:vertical}
+.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.modal-foot span{font-size:14px;color:var(--muted)}
+.modal-foot a{color:var(--text);font-weight:600;text-decoration:none}
+.modal-foot .btn{width:auto;margin-top:0}
 
 /* reveal on scroll */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
