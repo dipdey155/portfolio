@@ -128,6 +128,10 @@ html[data-theme="dark"] .row-logo--pixoora{background:#fff;border-radius:6px;pad
 .exp-row .row-main{line-height:1.35}
 .exp-row .row-logo{height:16px;width:16px;object-fit:contain;align-self:center}
 .exp-row .row-desc{margin-top:2px;margin-left:24px}
+/* experience entrance: rows fade up one after another when the section scrolls into view */
+.exp-row:nth-child(1){transition-delay:0s}
+.exp-row:nth-child(2){transition-delay:.09s}
+.exp-row:nth-child(3){transition-delay:.18s}
 html[data-theme="dark"] .exp-row .row-logo--pixoora,html[data-theme="dark"] .exp-row .row-logo--creativeit{background:#fff;border-radius:4px;padding:2px;height:12px;width:12px}
 .svc{padding:10px 0;transition:opacity .25s ease}
 .svc .row-name{display:block;white-space:normal}
