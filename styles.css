@@ -97,24 +97,24 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 /* card tiles (home carousel, /work grid, More work): Personia's wide grey frame — ~38px padding, measured live 28 Dec 2026 (was 12px, ~3x too thin). Detail hero/gallery tiles keep the 12px frame. */
 .carousel-slide .tile,.grid3 .tile,.more-grid .tile{padding:38px}
 .tile img{width:100%;height:auto;border-radius:8px}
-/* project cards (home carousel, /work grid, More work): uniform 8/5 tiles like Personia — crops any off-aspect card image (e.g. YUNI-KU at 2.19) to the standard ratio instead of leaving a short tile */
+/* project cards (home carousel, /work grid, More work): uniform 3/2 tiles like Personia — crops any off-aspect card image to the standard ratio instead of leaving a short tile */
 .carousel-slide .tile img,.grid3 .tile img,.more-grid .tile img{aspect-ratio:3/2;object-fit:cover}
 .tile.allwork-tile{aspect-ratio:430/313;display:flex;align-items:center;justify-content:center;text-align:center}
-.allwork-text b{font-size:16px;font-weight:600;display:block}
-.allwork-text span{font-size:14px;color:var(--muted);display:block;margin-top:2px}
+.allwork-text b{font-size:15px;font-weight:600;display:block}
+.allwork-text span{font-size:13px;color:var(--muted);display:block;margin-top:2px}
 
 /* cards */
 .card{display:block;text-decoration:none;color:inherit;min-width:0}
 .card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px}
-.card-name{font-size:16px;font-weight:600;letter-spacing:-.01em}
-.card-kind{font-size:14px;color:var(--muted);white-space:nowrap}
+.card-name{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.card-kind{font-size:13px;color:var(--muted);white-space:nowrap}
 .card:hover .tile{transform:translateY(-2px)}
 
 /* hairline rows: experience / services / stack */
 .rows{border-top:1px solid var(--line)}
 .row{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
 .row-main{flex:1;display:flex;align-items:baseline;gap:8px;min-width:0}
-.row-name{font-weight:600;font-size:16px;white-space:nowrap}
+.row-name{font-weight:600;font-size:15px;white-space:nowrap}
 .row-role{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row-dots{flex:1;border-bottom:1px dotted var(--muted2);transform:translateY(-3px);min-width:14px}
 .row-right{font-size:14px;color:var(--muted);white-space:nowrap;text-align:right}
@@ -123,7 +123,7 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 html[data-theme="dark"] .row-logo--pixoora{background:#fff;border-radius:6px;padding:3px;height:16px}
 .svc{padding:18px 0;border-bottom:1px solid var(--line)}
 .svc .row-name{display:block;white-space:normal}
-.svc-desc{font-size:14px;color:var(--muted);margin-top:2px}
+.svc-desc{font-size:13px;color:var(--muted);margin-top:2px}
 .stack-row{align-items:center;padding-top:12px;padding-bottom:12px}
 .stack-icon{flex:none;display:inline-flex;align-self:center;color:var(--muted)}
 .stack-icon svg{width:20px;height:20px}
@@ -139,18 +139,18 @@ html[data-theme="dark"] .row-logo--creativeit{background:#fff;border-radius:6px;
 .faq-q{width:100%;display:block;background:none;border:0;padding:18px 0;font:inherit;font-size:15px;font-weight:400;
   text-align:left;cursor:pointer;color:var(--text)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a p{padding:0 24px 18px 0;font-size:15px;color:var(--muted)}
+.faq-a p{padding:0 24px 18px 0;font-size:14px;color:var(--muted)}
 .faq-more{margin-top:20px;font-size:15px;color:var(--muted)}
 .faq-more button{background:none;border:0;padding:0;font:inherit;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
 
 /* footer */
 .site-footer{border-top:1px solid var(--line);margin-top:96px;padding:20px 0 44px}
 .footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  font-size:14px;color:var(--muted)}
+  font-size:13px;color:var(--muted)}
 .back-top{color:var(--muted);text-decoration:none}
 .back-top:hover{color:var(--text)}
 .time-wrap{position:relative}
-.time-btn{background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--muted);cursor:pointer}
+.time-btn{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
 .time-btn:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .time-pop{position:absolute;left:0;bottom:calc(100% + 10px);width:320px;max-width:calc(100vw - 40px);
   background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;
@@ -172,6 +172,7 @@ html[data-theme="dark"] .row-logo--creativeit{background:#fff;border-radius:6px;
   justify-content:center;font-size:18px;line-height:1;text-decoration:none;color:var(--text);z-index:20}
 .page-hero{text-align:center;margin-top:72px}
 .page-hero h1{font-size:20px;font-weight:600}
+.page-hero .lede{font-size:14px}
 .page-hero .lede{margin-left:auto;margin-right:auto;max-width:560px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:28px 0 32px}
 .filter{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;
