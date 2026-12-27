@@ -53,7 +53,7 @@ html[data-theme="dark"] .ticon-moon{background:var(--bg);border:1px solid var(--
 .social-row svg{width:20px;height:20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--btn);color:var(--btn-text);border:1px solid transparent;border-radius:999px;
-  padding:7px 16px;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;
+  padding:6px 16px;font:inherit;font-size:14px;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;
   transition:opacity .2s ease}
 .btn:hover{opacity:.85}
 .btn-ghost{background:var(--panel);color:var(--text);border-color:var(--line)}
@@ -88,6 +88,8 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 .tile{background:var(--tile);border:1px solid var(--line);border-radius:16px;padding:12px;
   box-shadow:0 10px 28px rgba(0,0,0,.07);transition:transform .25s ease}
 .tile img{width:100%;height:auto;border-radius:8px}
+/* project cards (home carousel, /work grid, More work): uniform 8/5 tiles like Personia — crops any off-aspect card image (e.g. YUNI-KU at 2.19) to the standard ratio instead of leaving a short tile */
+.carousel-slide .tile img,.grid3 .tile img,.more-grid .tile img{aspect-ratio:8/5;object-fit:cover}
 .tile.allwork-tile{aspect-ratio:430/278;display:flex;align-items:center;justify-content:center;text-align:center}
 .allwork-text b{font-size:16px;font-weight:600;display:block}
 .allwork-text span{font-size:14px;color:var(--muted);display:block;margin-top:2px}
@@ -113,7 +115,7 @@ html[data-theme="dark"] .row-logo--pixoora{background:#fff;border-radius:6px;pad
 .svc{padding:18px 0;border-bottom:1px solid var(--line)}
 .svc .row-name{display:block;white-space:normal}
 .svc-desc{font-size:14px;color:var(--muted);margin-top:2px}
-.stack-row{align-items:center}
+.stack-row{align-items:center;padding-top:12px;padding-bottom:12px}
 .stack-icon{flex:none;display:inline-flex;align-self:center;color:var(--muted)}
 .stack-icon svg{width:20px;height:20px}
 .stack-row .row-main{justify-content:space-between}
