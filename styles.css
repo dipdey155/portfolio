@@ -121,6 +121,14 @@ html[data-theme="dark"] .bio-logo--pixoora{background:#fff;border-radius:5px;pad
 .row-desc{font-size:14px;color:var(--muted);margin-top:4px}
 .row-logo{height:22px;width:auto;flex:none;align-self:center}
 html[data-theme="dark"] .row-logo--pixoora{background:#fff;border-radius:6px;padding:3px;height:16px}
+/* experience rows — Personia layout (measured live 28 Dec 2026): logo on the name line, no dividers, tighter spacing */
+.exp-rows{border-top:0}
+.exp-head{margin-bottom:8px}
+.exp-row{display:block;padding:12px 0;border-bottom:0}
+.exp-row .row-main{line-height:1.35}
+.exp-row .row-logo{height:16px;width:16px;object-fit:contain;align-self:center}
+.exp-row .row-desc{margin-top:2px;margin-left:24px}
+html[data-theme="dark"] .exp-row .row-logo--pixoora,html[data-theme="dark"] .exp-row .row-logo--creativeit{background:#fff;border-radius:4px;padding:2px;height:12px;width:12px}
 .svc{padding:18px 0;border-bottom:1px solid var(--line)}
 .svc .row-name{display:block;white-space:normal}
 .svc-desc{font-size:13px;color:var(--muted);margin-top:2px}
