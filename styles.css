@@ -165,8 +165,11 @@ html[data-theme="dark"] .row-logo--creativeit{background:#fff;border-radius:6px;
 /* faq */
 .faq-item{border-bottom:1px solid var(--line)}
 .faq-list{border-top:1px solid var(--line)}
-.faq-q{width:100%;display:block;background:none;border:0;padding:18px 0;font:inherit;font-size:15px;font-weight:400;
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;padding:18px 0;font:inherit;font-size:15px;font-weight:400;
   text-align:left;cursor:pointer;color:var(--text)}
+.faq-chev{flex:0 0 auto;width:16px;height:16px;color:var(--muted);transform:rotate(-90deg);transition:transform .3s ease}
+.faq-q:hover .faq-chev{color:var(--text)}
+.faq-item.open .faq-chev{transform:rotate(0deg)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
 .faq-a p{padding:0 24px 18px 0;font-size:14px;color:var(--muted)}
 .faq-more{margin-top:20px;font-size:15px;color:var(--muted)}
