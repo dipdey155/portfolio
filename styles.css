@@ -129,9 +129,15 @@ html[data-theme="dark"] .row-logo--pixoora{background:#fff;border-radius:6px;pad
 .exp-row .row-logo{height:16px;width:16px;object-fit:contain;align-self:center}
 .exp-row .row-desc{margin-top:2px;margin-left:24px}
 html[data-theme="dark"] .exp-row .row-logo--pixoora,html[data-theme="dark"] .exp-row .row-logo--creativeit{background:#fff;border-radius:4px;padding:2px;height:12px;width:12px}
-.svc{padding:18px 0;border-bottom:1px solid var(--line)}
+.svc{padding:10px 0;transition:opacity .25s ease}
 .svc .row-name{display:block;white-space:normal}
 .svc-desc{font-size:13px;color:var(--muted);margin-top:2px}
+/* services rows — Personia layout (measured live 28 Dec 2026): regular-weight names, no dividers, tighter spacing, hover dim */
+.svc-rows{border-top:0}
+.svc-head{margin-bottom:8px}
+.svc .row-name{font-weight:400}
+.svc-rows:hover .svc{opacity:.45}
+.svc-rows:hover .svc:hover{opacity:1}
 .stack-row{align-items:center;padding-top:12px;padding-bottom:12px}
 .stack-icon{flex:none;display:inline-flex;align-self:center;color:var(--muted)}
 .stack-icon svg{width:20px;height:20px}
